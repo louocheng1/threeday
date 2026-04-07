@@ -1,0 +1,295 @@
+/* CSS 變數定義 */
+:root {
+  --bg-color: #0b0c10;
+  --text-main: #f5f6fa;
+  --text-sub: #c8cbd0;
+  --accent-pink: #ff2e93;
+  --accent-blue: #00f0ff;
+  --accent-purple: #9d00ff;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', 'Noto Sans TC', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* 背景光暈動畫 */
+.bg-shape {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: -1;
+  opacity: 0.6;
+  animation: float 20s infinite alternate ease-in-out;
+}
+.shape1 {
+  width: 500px;
+  height: 500px;
+  background: var(--accent-pink);
+  top: -100px;
+  left: -100px;
+}
+.shape2 {
+  width: 600px;
+  height: 600px;
+  background: var(--accent-blue);
+  bottom: -200px;
+  right: -100px;
+  animation-delay: -5s;
+}
+.shape3 {
+  width: 400px;
+  height: 400px;
+  background: var(--accent-purple);
+  top: 40%;
+  left: 30%;
+  animation-delay: -10s;
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(100px, 50px) scale(1.2); }
+  100% { transform: translate(-50px, 100px) scale(0.9); }
+}
+
+/* 玻璃質感共用類 */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 24px;
+}
+
+/* Hero Section */
+.hero-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 80vh;
+  margin: 40px auto;
+  padding: 40px 20px;
+  max-width: 1000px;
+  width: 90%;
+  animation: fadeInDown 1s ease-out;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  letter-spacing: 4px;
+  color: var(--accent-blue);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.main-title {
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 30px;
+  text-shadow: 0 0 20px rgba(255,46,147,0.5);
+}
+
+.highlight {
+  background: linear-gradient(45deg, var(--accent-pink), var(--accent-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: 'Outfit', sans-serif;
+  font-size: 5rem;
+}
+
+.date-location {
+  font-size: 1.3rem;
+  color: var(--text-sub);
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+.scroll-btn {
+  background: linear-gradient(45deg, var(--accent-purple), var(--accent-pink));
+  border: none;
+  color: white;
+  padding: 15px 40px;
+  font-size: 1.2rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(157,0,255,0.4);
+}
+
+.scroll-btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 0 30px rgba(255,46,147,0.6);
+}
+
+/* 陣容區塊 */
+.lineup-section {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 80px 20px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 50px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  padding: 10px 25px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.tab-btn.active, .tab-btn:hover {
+  background: var(--accent-blue);
+  color: #000;
+  font-weight: bold;
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 15px rgba(0,240,255,0.5);
+}
+
+/* 卡片網格 */
+.artist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.artist-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.artist-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+  border-color: rgba(255,255,255,0.3);
+}
+
+.card-img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-bottom: 2px solid rgba(255,255,255,0.05);
+}
+
+.card-content {
+  padding: 25px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.date-badge {
+  display: inline-block;
+  background: rgba(255,46,147,0.2);
+  color: var(--accent-pink);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  align-self: flex-start;
+}
+
+.artist-name {
+  font-size: 1.8rem;
+  font-weight: 900;
+  margin-bottom: 5px;
+}
+
+.artist-genre {
+  color: var(--text-sub);
+  font-size: 0.95rem;
+  margin-bottom: 25px;
+}
+
+.songs-list {
+  list-style: none;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.songs-list li {
+  margin-bottom: 10px;
+}
+
+.song-link {
+  color: var(--text-main);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  padding: 8px 15px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+}
+
+.song-link::before {
+  content: '▶';
+  margin-right: 10px;
+  font-size: 0.8rem;
+  color: var(--accent-blue);
+}
+
+.song-link:hover {
+  background: rgba(0,240,255,0.15);
+  color: var(--accent-blue);
+  transform: translateX(5px);
+}
+
+.footer {
+  text-align: center;
+  padding: 40px 20px;
+  border-top: 1px solid var(--glass-border);
+  margin-top: 50px;
+  color: var(--text-sub);
+}
+
+/* 動畫與響應式 */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .main-title { font-size: 2.5rem; }
+  .highlight { font-size: 3rem; }
+  .artist-grid { grid-template-columns: 1fr; }
+  .hero-section { padding: 30px 15px; }
+}

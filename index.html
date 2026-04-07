@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 屏東三大日音樂會 (Pingtung Taiwan Music Festival)</title>
+    <!-- 引入 Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;800&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- 背景流體模糊效果層 -->
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+    <div class="bg-shape shape3"></div>
+
+    <!-- 首頁 Hero Section -->
+    <header class="hero-section glass">
+        <h3 class="subtitle">台灣南端最大春季音樂盛事</h3>
+        <h1 class="main-title">
+            <span class="highlight">2026</span> 屏東三大日音樂會
+        </h1>
+        <p class="date-location">
+            🗓️ 4/10 (五) ~ 4/12 (日)<br>
+            📍 屏東縣立體育館前草地 (免費入場)
+        </p>
+        <button class="scroll-btn" onclick="scrollToLineup()">查看超強卡司 ⬇</button>
+    </header>
+
+    <!-- 卡司陣容 -->
+    <main id="lineup-section" class="lineup-section">
+        <h2 class="section-title">✨ 超強重磅陣容 ✨</h2>
+        
+        <div class="tabs">
+            <button class="tab-btn active" data-filter="all">全部陣容</button>
+            <button class="tab-btn" data-filter="4月10日 (經典日)">4/10 經典日</button>
+            <button class="tab-btn" data-filter="4月11日 (搖滾日)">4/11 搖滾日</button>
+            <button class="tab-btn" data-filter="4月12日 (流行金曲日)">4/12 流行金曲日</button>
+        </div>
+
+        <!-- 卡片網格將由 JS 自動生成 -->
+        <div id="artist-grid" class="artist-grid"></div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Pingtung Taiwan Music Festival. 屏東縣政府主辦.</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
